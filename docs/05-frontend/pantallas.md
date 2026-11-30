@@ -19,8 +19,8 @@
 
 | Ruta | Pantalla | Estado | Datos |
 |---|---|---|---|
-| `/admin` | Resumen del día | PARCIAL | Pedidos, mesas y cobros |
-| `/admin/menu` | Menú y categorías | PARCIAL | CRUD |
+| `/admin` | Resumen del día | PARCIAL · panel conectado | Pedidos, mesas y cobros |
+| `/admin/menu` | Menú y categorías | IMPLEMENTADO en `develop` | CRUD, publicación y orden |
 | `/admin/mesas` | Salón con tarjetas por zona, colores y dos botones | PARCIAL | Mesas, etiquetas y sesiones |
 | `/admin/pedidos` | Pedidos y cocina | PARCIAL | Pedidos y estados |
 | `/admin/pedidos/cobros` | Historial de cobros | NO INICIADO | Pasarela del restaurante |

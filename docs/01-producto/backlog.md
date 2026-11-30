@@ -6,19 +6,21 @@
 
 Prioridad: **P0** bloquea al primer cliente que paga; **P1** necesario para operar con comodidad; **P2** mejora o expansión.
 
+Estados: **IMPLEMENTADO** = código terminado en `develop`, pendiente de despliegue a `main`; **PARCIAL** = parte del alcance resuelta; **NO INICIADO** = sin código.
+
 ## P0 — Primer cliente que paga
 
 | ID | Feature | Resultado esperado | Estado | Depende de |
 |---|---|---|---|---|
-| BL-01 | Frontend conectado | Login y panel consumen la API real; ver [especificación](../05-frontend/cliente-api.md) | NO INICIADO | — |
-| BL-02 | Identidad y sesión | Login, logout, guards y recuperación; ver [especificación](../05-frontend/identidad-api.md) | PARCIAL · especificación lista | BL-01 |
-| BL-03 | Menú | CRUD completo y publicación; ver [especificación](../05-frontend/menu-api.md) | PARCIAL · especificación lista | BL-01 |
-| BL-04 | Pedidos | Líneas, total en servidor y estados; ver [especificación](../05-frontend/pedidos-api.md) | PARCIAL · especificación lista | BL-03 |
-| BL-05 | Mesas y QR | Panel con colores y etiquetas, sesión y solicitudes; ver [especificación](../05-frontend/mesas-qr-api.md) | PARCIAL · especificación lista | BL-03 |
-| BL-06 | Página pública | Menú, información y publicación; ver [especificación](../05-frontend/sitio-publico-api.md) | PARCIAL · especificación lista | BL-03 |
+| BL-01 | Frontend conectado | Login, panel, guards y cliente HTTP; ver [especificación](../05-frontend/cliente-api.md) | IMPLEMENTADO | — |
+| BL-02 | Identidad y sesión | Login, logout, guards y recuperación; ver [especificación](../05-frontend/identidad-api.md) | PARCIAL · API y guards listos; falta UI de recuperación/verificación | BL-01 |
+| BL-03 | Menú | CRUD completo y publicación; ver [especificación](../05-frontend/menu-api.md) | IMPLEMENTADO · faltan imágenes y búsqueda ES | BL-01 |
+| BL-04 | Pedidos | Líneas, total en servidor y estados; ver [especificación](../05-frontend/pedidos-api.md) | NO INICIADO · especificación lista | BL-03 |
+| BL-05 | Mesas y QR | Panel con colores y etiquetas, sesión y solicitudes; ver [especificación](../05-frontend/mesas-qr-api.md) | NO INICIADO · especificación lista | BL-03 |
+| BL-06 | Página pública | Menú, información y publicación; ver [especificación](../05-frontend/sitio-publico-api.md) | PARCIAL · configuración y menú público listos; falta publicación explícita | BL-03 |
 | BL-07 | Onboarding | Alta verificada y acceso del CEO | PARCIAL | BL-02 |
 | BL-08 | Aislamiento | Pruebas negativas entre tenants; ver [especificación](../07-calidad/aislamiento.md) | PARCIAL · especificación lista | — |
-| BL-09 | Errores y validación | Mensajes comprensibles y request_id | NO INICIADO | BL-01 |
+| BL-09 | Errores y validación | Mensajes comprensibles y request_id | PARCIAL · el cliente normaliza errores; falta `request_id` en backend | BL-01 |
 | BL-10 | Backups | Copia y restauración probadas | PARCIAL | — |
 
 ## P1 — Operación diaria
@@ -59,13 +61,13 @@ Prioridad: **P0** bloquea al primer cliente que paga; **P1** necesario para oper
 
 ## Próximas diez acciones
 
-1. Conectar login y panel a la API.
-2. Cerrar CRUD de menú.
-3. Implementar pedidos con líneas y total.
-4. Implementar sesión QR y solicitudes.
-5. Publicar la página pública.
-6. Completar onboarding y verificación.
-7. Añadir guards y manejo de errores.
-8. Probar aislamiento y permisos.
-9. Verificar backup y restauración.
-10. Definir precios y contrato para el piloto.
+1. Desplegar `develop` a `main` para que login, menú y recuperación estén disponibles.
+2. Implementar pedidos con líneas, total en servidor y estados (BL-04).
+3. Implementar sesión QR y solicitudes persistidas (BL-05).
+4. Completar publicación explícita y enlace de domicilio de la página (BL-06, D-155).
+5. Añadir imágenes al menú y proveedor de correo real (BL-03, BL-14).
+6. Crear la UI de recuperación y verificación (BL-02).
+7. Cerrar rate limiting, CSRF e idempotencia de pedidos y cobros (BL-16, BL-18, BL-17).
+8. Verificar backup y restauración (BL-10).
+9. Implementar el índice de búsqueda de Elasticsearch (RT-27, D-162).
+10. Completar las pruebas de aislamiento y permisos (BL-08).

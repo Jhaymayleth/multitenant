@@ -1,6 +1,6 @@
 # Feature: menú (frontend)
 
-**Estado:** PARCIAL
+**Estado:** IMPLEMENTADO en `develop` (sin imágenes)
 **Dueño:** Ingeniería
 **Documento backend:** `04-backend/features/menu.md`
 **Especificación de la feature:** [`menu-api.md`](../menu-api.md) (BL-03)
@@ -54,4 +54,4 @@ Que el restaurante mantenga su carta actualizada y decida qué se publica en la 
 
 ## 6. Estado actual
 
-La página es informativa y no consume la API. No hay formularios ni CRUD.
+La pantalla `/admin/menu` consume la API: crea, edita, retira, publica y reordena categorías y productos. Faltan subida de imágenes y despliegue a `main`.

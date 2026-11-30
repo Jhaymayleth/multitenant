@@ -1,9 +1,19 @@
 # Changelog
 
 **Estado:** Vigente
-**Última revisión:** 27 de noviembre de 2026
+**Última revisión:** 30 de noviembre de 2026
 
 Registra cambios de producto, documentación e infraestructura. No sustituye al registro de decisiones.
+
+## 2.1 — 2026-11-30
+
+- Se conecta el frontend a la API: cliente HTTP, login, panel, guards y middleware `/r/{slug}` (BL-01).
+- Se completa la API de identidad: recuperación, restablecimiento y cambio de tenant real (BL-02).
+- Se completa el CRUD del menú, la publicación por producto y el orden (BL-03).
+- Se aprueba Elasticsearch como índice de búsqueda de solo lectura (D-162); pendiente de implementar.
+- Se saca el domicilio del producto y se ajusta el canal de pedidos (D-155, D-156).
+- Se escriben las especificaciones de BL-02 a BL-06 y BL-08.
+- Se sincroniza el estado del producto, el backlog, la deuda técnica y el prompt de continuación con el código implementado.
 
 ## 2.0 — 2026-11-26
 

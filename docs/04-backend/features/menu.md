@@ -1,6 +1,6 @@
 # Feature: menú
 
-**Estado:** PARCIAL
+**Estado:** IMPLEMENTADO en `develop` (sin imágenes ni búsqueda dedicada)
 **Dueño:** Ingeniería
 **Documento frontend:** `05-frontend/features/menu.md`
 **Especificación de la feature:** [`05-frontend/menu-api.md`](../../05-frontend/menu-api.md) (BL-03)
@@ -35,12 +35,14 @@ Permitir que el restaurante mantenga un catálogo actualizado y lo publique en s
 |---|---|---|
 | GET | `/tenant/menu/categories` | Implementado |
 | POST | `/tenant/menu/categories` | Implementado |
-| PUT | `/tenant/menu/categories/{id}` | No existe |
-| DELETE | `/tenant/menu/categories/{id}` | No existe |
+| PUT | `/tenant/menu/categories/{id}` | Implementado |
+| DELETE | `/tenant/menu/categories/{id}` | Implementado |
 | GET | `/tenant/menu/products` | Implementado |
 | POST | `/tenant/menu/products` | Implementado |
-| PUT | `/tenant/menu/products/{id}` | No existe |
-| DELETE | `/tenant/menu/products/{id}` | No existe |
+| PUT | `/tenant/menu/products/{id}` | Implementado |
+| DELETE | `/tenant/menu/products/{id}` | Implementado |
+| PATCH | `/tenant/menu/products/{id}/publication` | Implementado |
+| PATCH | `/tenant/menu/products/{id}/order` | Implementado |
 | POST | `/tenant/menu/products/{id}/image` | No existe |
 
 ## 5. Datos
@@ -66,4 +68,4 @@ Permitir que el restaurante mantenga un catálogo actualizado y lo publique en s
 
 ## 8. Brecha actual
 
-Solo existen listar y crear. No hay edición, borrado, publicación ni imágenes.
+Faltan imágenes, búsqueda con Elasticsearch (RT-27) y despliegue a `main`. El CRUD, la publicación y el orden están terminados en `develop`.

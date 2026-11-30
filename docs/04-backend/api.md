@@ -57,7 +57,7 @@ Estado actual: algunas rutas devuelven `{"detail": "..."}`. La unificación es d
 
 ### Búsqueda de menú
 
-`GET /tenant/menu/products?q=` busca dentro del tenant resuelto en servidor. El proveedor es Elasticsearch sobre un índice por tenant (D-162); si no responde, el backend cae a full-text de PostgreSQL. El cliente no elige índice ni envía `tenant_id`.
+`GET /tenant/menu/products?q=` busca dentro del tenant resuelto en servidor. Hoy usa `ILIKE` en PostgreSQL. Elasticsearch está aprobado como índice de solo lectura (D-162) pero aún no implementado (RT-27); cuando exista, el backend caerá a full-text de PostgreSQL si el índice falla. El cliente no elige índice ni envía `tenant_id`.
 
 ## 3. Endpoints actuales
 
@@ -74,7 +74,9 @@ Estado actual: algunas rutas devuelven `{"detail": "..."}`. La unificación es d
 | POST | `/auth/login` | Inicia sesión y emite cookie |
 | POST | `/auth/logout` | Borra la cookie |
 | GET | `/auth/me` | Usuario y tenant activo |
-| POST | `/auth/switch-tenant` | Cambio de tenant (stub) |
+| POST | `/auth/switch-tenant` | Cambia de tenant y emite token nuevo |
+| POST | `/auth/forgot-password` | Solicita código de recuperación |
+| POST | `/auth/reset-password` | Restablece contraseña con código |
 
 ### Plataforma
 

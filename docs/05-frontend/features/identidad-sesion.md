@@ -1,6 +1,6 @@
 # Feature: identidad y sesión (frontend)
 
-**Estado:** PARCIAL
+**Estado:** PARCIAL (login, panel y guards conectados; recuperación y verificación sin UI)
 **Dueño:** Ingeniería
 **Documento backend:** `04-backend/features/identidad-sesion.md`
 **Especificación de la feature:** [`identidad-api.md`](../identidad-api.md) (BL-02)
@@ -51,4 +51,4 @@ Permitir que el CEO y el personal entren al panel con una sesión segura y que e
 
 ## 5. Estado actual
 
-El login es un formulario estático con botón `type="button"` y sin handler. El layout de `/admin` no tiene guard. No hay recuperación ni verificación.
+El login tiene `onSubmit`, usa `lib/auth.ts` y redirige a `/admin`. Los layouts de `/admin` y `/portal` tienen guards. La API de recuperación existe, pero no hay pantallas `/recuperar`, `/restablecer` ni `/verificar`.

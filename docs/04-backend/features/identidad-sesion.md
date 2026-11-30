@@ -1,6 +1,6 @@
 # Feature: identidad y sesión
 
-**Estado:** PARCIAL
+**Estado:** PARCIAL (API completa en `develop`; UI de recuperación pendiente)
 **Dueño:** Ingeniería
 **Decisiones:** D-105, D-106
 **Documento frontend:** `05-frontend/features/identidad-sesion.md`
@@ -16,9 +16,9 @@ Dar acceso seguro al panel del restaurante y a la administración de Lixus, con 
 - Logout.
 - Consulta del usuario actual.
 - Cambio de tenant.
-- Recuperación de contraseña (pendiente).
+- Recuperación y restablecimiento de contraseña por código de un solo uso.
 - Registro de cliente (pendiente).
-- Verificación de correo (pendiente).
+- Verificación de correo para empleados (pendiente).
 - Google para clientes (previsto).
 
 ## 3. Reglas de negocio
@@ -38,11 +38,11 @@ Dar acceso seguro al panel del restaurante y a la administración de Lixus, con 
 |---|---|---|
 | POST | `/auth/login` | Implementado |
 | POST | `/auth/logout` | Implementado |
-| GET | `/auth/me` | Parcial (nombre genérico) |
-| POST | `/auth/switch-tenant` | Stub |
+| GET | `/auth/me` | Implementado (nombre, tenant, rol y permisos) |
+| POST | `/auth/switch-tenant` | Implementado |
 | POST | `/auth/register` | No existe |
-| POST | `/auth/forgot-password` | No existe |
-| POST | `/auth/reset-password` | No existe |
+| POST | `/auth/forgot-password` | Implementado |
+| POST | `/auth/reset-password` | Implementado |
 
 ## 5. Datos
 
@@ -64,12 +64,11 @@ Dar acceso seguro al panel del restaurante y a la administración de Lixus, con 
 
 ## 7. Brechas actuales
 
-- `secure=False` en el código.
 - Sin CSRF.
 - Sin revocación de JWT.
-- `switch-tenant` no hace nada.
-- `/me` devuelve nombre genérico.
-- Sin registro ni recuperación.
+- Sin registro de clientes ni verificación de correo para empleados.
+- Proveedor de correo real pendiente (PD-23); hoy envía por log o no-op.
+- Sin despliegue de estos cambios a `main`.
 
 ## 8. Dependencias
 

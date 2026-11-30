@@ -17,30 +17,36 @@ Continúa el trabajo de Lixus desde el estado actual del repositorio.
    - D-124: URL pública por ruta `/r/{slug}`, sin subdominios.
    - D-133 y D-134: límites del producto y prueba de cumplimiento de la promesa.
    - D-146: matriz de permisos con owner, admin, mesero y cocinero.
-   - D-147: domicilio con zonas, tarifa fija y entrega propia.
+   - D-155 y D-156: domicilio fuera de Lixus; el pedido nace en mesa y el cliente registrado solo reserva. D-147 quedó sustituida.
    - D-149: alta asistida con verificación manual y acceso en 48 h.
+   - D-162: Elasticsearch es un índice de solo lectura para búsqueda de menú; PostgreSQL sigue siendo la fuente de verdad. Aún no implementado (RT-27).
 
 ## Reglas de trabajo
 
-- Documentación en español, tono profesional y directo. Sin lenguaje académico ni términos de entrega evalutable.
+- Documentación en español, tono profesional y directo. Sin lenguaje académico ni jerga de entregas.
 - Un `.md` por tema. Features separadas en fichas backend/frontend espejo.
 - No inventar datos de negocio: precios, cifras, clientes ni jurisdicción se escriben como `POR DEFINIR` con propuesta.
-- Decisiones nuevas desde `D-152`, con ID, fecha, área, decisión, motivo, estado y documentos afectados.
+- Decisiones nuevas desde `D-163`, con ID, fecha, área, decisión, motivo, estado y documentos afectados.
 - No tocar código, configuración ni despliegue salvo autorización explícita del usuario. El trabajo es producto y documentación.
 - Ningún secreto real en archivos versionados; solo nombres de variables.
 
 ## Estado del trabajo
 
-- Árbol documental completo en `docs/00-gobierno` a `docs/08-legal`.
-- Especificación técnica de BL-01 lista en `docs/05-frontend/cliente-api.md`.
-- Bloqueos P0 del MVP: BL-01, BL-02, BL-03, BL-04, BL-05, BL-06 y BL-08.
-- Verificación previa: 0 enlaces rotos y decisiones registradas hasta D-151.
+- Estamos en `develop`, sincronizado con `origin/develop`. Último commit: `6eb9ff5`.
+- Árbol documental completo en `docs/00-gobierno` a `docs/08-legal`; decisiones hasta D-162; 0 enlaces rotos.
+- Implementado en `develop`, pendiente de despliegue a `main`:
+  - BL-01: cliente HTTP, login, panel, guards y middleware `/r/{slug}`.
+  - BL-02: API de login, logout, `/me`, `switch-tenant`, recuperación y restablecimiento; falta UI de recuperación/verificación.
+  - BL-03: CRUD de menú, publicación por producto, orden y búsqueda por `ILIKE`.
+- Especificaciones listas: BL-01 a BL-06 y BL-08, en `05-frontend/*-api.md` y `07-calidad/aislamiento.md`.
+- Pendiente del MVP: BL-04 pedidos con líneas y total, BL-05 sesión QR, BL-06 publicación explícita, imágenes, correo real, rate limiting, CSRF, idempotencia y backups verificados.
+- Elasticsearch aprobado en D-162 pero sin código (RT-27); MongoDB, Cassandra y Neo4j quedan en PD-31 a PD-33.
 
 ## Próximo paso
 
-1. Confirmar con el usuario si quiere continuar por BL-04 (pedidos con líneas y total en servidor) o BL-03 (menú CRUD).
-2. Escribir la ficha técnica con el mismo formato que `docs/05-frontend/cliente-api.md`: objetivo, estado actual, alcance, contrato, diseño, flujos, archivos, estados, pruebas, criterios, dependencias, riesgos y definición de terminado.
-3. Actualizar `docs/00-gobierno/indice.md`, `docs/01-producto/backlog.md` y `docs/00-gobierno/changelog.md`.
+1. Confirmar con el usuario cuál feature se ataca: BL-04 (pedidos con líneas y total en servidor) es la que desbloquea el cobro.
+2. Implementar siguiendo `docs/05-frontend/pedidos-api.md` y la ficha espejo `docs/04-backend/features/pedidos.md`.
+3. Actualizar el estado del producto, el backlog y la deuda técnica con lo que se implemente.
 4. Verificar enlaces, IDs de decisión y que no queden términos académicos.
 
 ## Commits

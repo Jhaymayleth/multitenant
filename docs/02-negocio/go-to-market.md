@@ -9,7 +9,7 @@
 
 Arrancar en **Colombia** (D-135), en **Barranquilla** (D-136) y en **un segmento**, con venta directa y onboarding asistido. No se abre autoservicio ni se persigue volumen antes de probar que un restaurante renueva.
 
-Segmento inicial aprobado (D-137): restaurantes independientes de una sede, con 5–30 mesas, 3–20 empleados y operación de mesa y domicilio.
+Segmento inicial aprobado (D-137): restaurantes independientes de una sede, con 5–30 mesas y 3–20 empleados. La operación es en mesa; el domicilio queda fuera de Lixus (D-155, D-156).
 
 ## 2. Canales
 

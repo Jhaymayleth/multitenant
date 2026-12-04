@@ -50,3 +50,18 @@ class OrderResponse(BaseModel):
 class OrderStatusUpdate(BaseModel):
     status: str = Field(..., pattern="^(confirmed|in_preparation|ready|served|closed|cancelled)$")
 
+class KitchenItemResponse(BaseModel):
+    product_name: str
+    quantity: int
+    notes: str | None = None
+
+class KitchenOrderResponse(BaseModel):
+    id: uuid.UUID
+    type: str
+    table_session_id: uuid.UUID | None = None
+    status: str
+    created_at: datetime
+    items: list[KitchenItemResponse] = Field(default_factory=list)
+
+    model_config = {"from_attributes": True}
+    

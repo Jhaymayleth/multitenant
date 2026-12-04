@@ -20,6 +20,7 @@ from sqlalchemy import (
     SmallInteger,
     String,
     Text,
+    UniqueConstraint,
 )
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship
@@ -62,6 +63,9 @@ class Order(Base):
     created_at = Column(DateTime(timezone=True), default=utc_now, nullable=False)
     updated_at = Column(DateTime(timezone=True), default=utc_now, onupdate=utc_now, nullable=False)
 
+    status_changed_by = Column(UUID(as_uuid=True), nullable=True)
+    status_changed_at = Column(DateTime(timezone=True), nullable=True)
+
     items = relationship("OrderItem", back_populates="order", cascade="all, delete-orphan")
 
 
@@ -79,3 +83,19 @@ class OrderItem(Base):
 
     order = relationship("Order", back_populates="items")
 
+class TenantIdempotencyKey(Base):
+    __tablename__= "idempotency_keys"
+    __table_args__ = (
+        UniqueConstraint("scope", "key", name="uq_idempotency_key_scope_key"),
+    )
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    scope = Column(String(255), nullable=False)
+    key = Column(String(255), nullable=False)
+    request_hash = Column(String(64), nullable=False)
+    status = Column(String(20), CheckConstraint("status IN ('In_Progress', 'completed'," \
+    "'failed')"), nullable=False,
+    )
+    response_status = Column(Integer, nullable=True)
+    response_body = Column(JSONB, nullable=True)
+    created_at = Column(DateTime(timezone=True), default=utc_now, nullable=False)
+    expires_at = Column(DateTime(timezone=True), nullable=False)

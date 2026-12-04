@@ -69,6 +69,7 @@ services:
       JWT_SECRET: ${JWT_SECRET:-changeme_jwt_secret_do_not_use_in_prod}
       NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-http://localhost:3000}
       API_BASE_URL: ${API_BASE_URL:-http://localhost:8000}
+      PLATFORM_ADMIN_KEY: ${PLATFORM_ADMIN_KEY:-}
     depends_on:
       postgres:
         condition: service_healthy
